@@ -39,6 +39,7 @@
       "steam"
       "krita"
       "affinity"
+      "golangci-lint"
     ];
     onActivation = {
       autoUpdate = true;
