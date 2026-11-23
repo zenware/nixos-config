@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   perSystem =
     { pkgs, ... }:
     {
@@ -7,6 +6,7 @@
         packages = with pkgs; [
           nixd
           nixfmt
+          vulnix
         ];
       };
     };

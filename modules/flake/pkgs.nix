@@ -1,7 +1,11 @@
 { inputs, ... }:
 {
   perSystem =
-    { system, ... }:
+    {
+      lib,
+      system,
+      ...
+    }:
     let
       pkgsWithOverlays = import inputs.nixpkgs {
         inherit system;
@@ -13,6 +17,18 @@
     in
     {
       _module.args.pkgs = pkgsWithOverlays;
-      formatter = pkgsWithOverlays.nixfmt-tree;
+      treefmt.programs = {
+        deadnix.enable = true; # Removes dead Nix code: https://github.com/astro/deadnix
+        nixfmt = {
+          enable = true; # Nix formatter: https://github.com/NixOS/nixfmt
+          package = pkgsWithOverlays.nixfmt; # RFC 166-conforming formatter
+        };
+        statix.enable = true; # Prevents Nix anti-patterns: https://github.com/nerdypepper/statix
+      };
+      apps.vulnix = {
+        type = "app";
+        program = lib.getExe pkgsWithOverlays.vulnix;
+        meta.description = "Scan Nix derivations and closures for known vulnerabilities";
+      };
     };
 }

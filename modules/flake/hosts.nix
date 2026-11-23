@@ -4,7 +4,6 @@ let
 in
 {
   # NOTE: Run `nix flake show` to see what this flake has to offer.
-  # TODO: Enable automated formatting with something like numtide/treefmt-nix
   flake.nixosConfigurations = {
     titanium = mkSystem {
       hostname = "titanium";

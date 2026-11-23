@@ -109,7 +109,9 @@ nix build .#nixosConfigurations.${hostname}.config.system.build.toplevel
 
 ### Development shell
 
-The default development shell provides the Nix language server and formatter.
+The default development shell provides the Nix language server, formatter, and
+vulnerability scanner. `nix fmt` runs nixfmt, deadnix, and statix through
+treefmt; `nix flake check` verifies the same rules without modifying files.
 With direnv installed, allow the checked-in `.envrc` once:
 
 ```bash
@@ -119,6 +121,33 @@ direnv allow
 Zed receives the project environment when it opens this directory, while the
 explicit nixd path in the Home Manager configuration keeps the language server
 working when Zed is launched from the macOS Dock or another GUI launcher.
+
+### Vulnerability scanning
+
+[vulnix](https://github.com/nix-community/vulnix) compares packages in a Nix
+closure with CVEs from the NVD. Scan the currently running NixOS system with:
+
+```bash
+nix run .#vulnix -- --system
+```
+
+Scan the runtime closure of a host before deploying it, without creating a
+temporary GC root:
+
+```bash
+nix run .#vulnix -- --closure "$(
+  nix build --no-link --print-out-paths \
+    .#nixosConfigurations.${hostname}.config.system.build.toplevel
+)"
+```
+
+Results are candidates for investigation, not proof that a host is exploitable:
+vulnix matches package names and versions heuristically and can report false
+positives. Mitigate a confirmed finding by updating `flake.lock`, replacing or
+overriding the affected package with a fixed version, or backporting a named
+CVE patch. Whitelist only a researched false positive or accepted risk; include
+the exact CVEs, an expiry date, and an issue URL so new advisories or stale
+exceptions become visible.
 
 ### Home Manager
 
