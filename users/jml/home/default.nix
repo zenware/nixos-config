@@ -281,32 +281,6 @@ in
     ];
   };
 
-  programs.doom-emacs = {
-    enable = true;
-    doomDir = ./doom;
-    experimentalFetchTree = true;
-    extraBinPackages = [
-      pkgs.git
-      pkgs.ripgrep
-      pkgs.fd
-      pkgs.nixd
-      pkgs.nixfmt
-      pkgs.rust-analyzer
-      rustowlPackages.rustowl
-    ]
-    ++ rustTools;
-    extraPackages = epkgs: [
-      epkgs.nix-mode
-      epkgs.nixfmt
-      (epkgs.trivialBuild {
-        pname = "rustowl";
-        inherit (rustowlPackages.rustowl) version;
-        src = inputs.rustowl.inputs.rustowl;
-        packageRequires = [ epkgs.lsp-mode ];
-      })
-    ];
-  };
-
   # TODO: Add a binding to easily open and close toggleterm, and to navigate panes like toggleterm.
   programs.nvf = {
     enable = true;

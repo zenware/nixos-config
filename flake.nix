@@ -6,14 +6,12 @@
       "https://noctalia.cachix.org"
       "https://cache.numtide.com"
       "https://cachix.cachix.org"
-      "https://doom-emacs-unstraightened.cachix.org"
       "https://nvf.cachix.org"
     ];
     extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       "cachix.cachix.org-1:eWNHQldwUO7G2VkjpnjDbWwy4KQ/HNxht7H4SSoMckM="
-      "doom-emacs-unstraightened.cachix.org-1:O5oOlRPnmQEvVaFyuMTmthCEooHbrg54WgSLR07tmg4="
       "nvf.cachix.org-1:GMQWiUhZ6ux9D5CvFFMwnc2nFrUHTeGaXRlVBXo+naI="
     ];
   };
@@ -37,8 +35,6 @@
     stylix.inputs.nixpkgs.follows = "nixpkgs";
     nvf.url = "github:notashelf/nvf";
     nvf.inputs.nixpkgs.follows = "nixpkgs";
-    doom-emacs.url = "github:marienz/nix-doom-emacs-unstraightened";
-    doom-emacs.inputs.nixpkgs.follows = "nixpkgs";
     rustowl.url = "github:nix-community/rustowl-flake";
     rustowl.inputs.nixpkgs.follows = "nixpkgs";
     llm-agents.url = "github:numtide/llm-agents.nix";
