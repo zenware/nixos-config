@@ -28,4 +28,12 @@
     powerManagement.enable = false;
     powerManagement.finegrained = false;
   };
+
+  # https://wiki.archlinux.org/title/NVIDIA#Hardware_accelerated_video_encoding_with_NVENC
+  boot.initrd.availableKernelModules = [
+    "nvidia_drm"
+    "nvidia_modeset"
+    "nvidia"
+    "nvidia_uvm" # hoping this will give NVENC encodign to OBS
+  ];
 }
