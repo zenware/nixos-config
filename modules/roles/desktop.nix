@@ -123,7 +123,6 @@
             };
 
             environment.systemPackages = with pkgs; [
-              brave # NOTE: Kind of hate that this package needs to be installed at the system level, rather than the user level.
               libsecret # Used for the desktop KeepassXC integration.
 
               # System Utilities

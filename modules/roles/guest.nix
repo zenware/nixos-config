@@ -34,8 +34,7 @@
         packages = lib.mkOption {
           type = lib.types.listOf lib.types.package;
           default = with pkgs; [
-            firefox
-            brave
+            librewolf # FireFox Replacement
             libreoffice-qt
             hunspell
             hunspellDicts.en_US
