@@ -1,4 +1,7 @@
 { config, ... }:
+let
+  sharesRoot = config.zw.storage.tank.sharesRoot;
+in
 {
   # NOTE: We do need to guarantee this group exists.
   # and manually provision users with `sudo smbpasswd -a $username`
@@ -35,12 +38,12 @@
         "read only" = "no";
         "guest ok" = "no";
         "valid users" = "%S";
-        path = "/tank/shares/personal/%S";
+        path = "${sharesRoot}/personal/%S";
       };
 
       staging = {
         comment = "Temp Upload Area";
-        path = "/tank/shares/staging";
+        path = "${sharesRoot}/staging";
         browseable = "yes";
         writable = "yes";
         "guest ok" = "yes";
@@ -52,7 +55,7 @@
 
       backups = {
         comment = "Device Backups";
-        path = "/tank/shares/backups";
+        path = "${sharesRoot}/backups";
         browseable = "no";
         writable = "yes";
         "valid users" = "@samba";
@@ -68,6 +71,10 @@
   services.samba-wsdd = {
     enable = true;
     openFirewall = false;
+  };
+  systemd.services.samba-smbd = {
+    requires = [ "tank-ready.service" ];
+    after = [ "tank-ready.service" ];
   };
   networking.firewall.allowedTCPPorts = with config.zw.servicePorts.tcp; [
     sambaNetbiosSession

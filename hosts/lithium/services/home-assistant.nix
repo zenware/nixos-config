@@ -3,6 +3,7 @@ let
   homelabDomain = config.zw.homelab.domain;
   svcDomain = "home.${homelabDomain}";
   svcPort = config.zw.servicePorts.tcp.homeAssistant;
+  configDir = "${config.zw.storage.tank.servicesRoot}/home-assistant";
 in
 {
   services.caddy.virtualHosts."*.${homelabDomain}".extraConfig =
@@ -14,13 +15,17 @@ in
     '';
 
   systemd.tmpfiles.rules = [
-    "d /tank/services 0755 root root -"
-    "d /tank/services/home-assistant 0750 hass hass -"
+    "d ${configDir} 0750 hass hass -"
   ];
+
+  systemd.services.home-assistant = {
+    requires = [ "tank-ready.service" ];
+    after = [ "tank-ready.service" ];
+  };
 
   services.home-assistant = {
     enable = true;
-    configDir = "/tank/services/home-assistant";
+    inherit configDir;
     extraComponents = [
       "august"
       "awair"
