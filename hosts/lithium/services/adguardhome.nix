@@ -20,7 +20,7 @@ in
     services.adguardhome = {
       enable = true;
       settings = {
-        http.address = lib.mkForce "127.0.0.1:${webPort}";
+        http.address = lib.mkForce "127.0.0.1:${toString webPort}";
         dns = {
           bind_hosts = [ "0.0.0.0" ];
           port = dnsPort;
