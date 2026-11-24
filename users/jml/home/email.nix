@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   # Trying to implement a whole local email processing pipeline here.
   # So far as I can tell I'm going to need
   # - mbsync: sync IMAPv4 -> Maildir

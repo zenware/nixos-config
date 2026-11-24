@@ -18,12 +18,19 @@
     {
       _module.args.pkgs = pkgsWithOverlays;
       treefmt.programs = {
-        deadnix.enable = true; # Removes dead Nix code: https://github.com/astro/deadnix
+        deadnix = {
+          enable = true; # Removes dead Nix code: https://github.com/astro/deadnix
+          priority = 0;
+        };
         nixfmt = {
           enable = true; # Nix formatter: https://github.com/NixOS/nixfmt
           package = pkgsWithOverlays.nixfmt; # RFC 166-conforming formatter
+          priority = 2;
         };
-        statix.enable = true; # Prevents Nix anti-patterns: https://github.com/nerdypepper/statix
+        statix = {
+          enable = true; # Prevents Nix anti-patterns: https://github.com/nerdypepper/statix
+          priority = 1;
+        };
       };
       apps.vulnix = {
         type = "app";

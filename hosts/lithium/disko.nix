@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   # Based on: hosts/titanium/disko.nix
   # No LUKS because I want lithium to auto-recover from power failure more than I want encryption.
   # There's 2 500Gb NVME drives and 2 500Gb SSDs, and an HDD zfs pool of 16Tb disks.

@@ -24,7 +24,7 @@ in
         name = "${config.networking.hostName}-runner";
         url = "https://git.${homelabDomain}";
         # NOTE: Cannot make a token properly without secrets like sops-nix.
-        tokenFile = lib.mkIf (cfg.secretsAreAvailable) cfg.tokenFile;
+        tokenFile = lib.mkIf cfg.secretsAreAvailable cfg.tokenFile;
         labels = [
           "ubuntu-latest:docker://node:22-bookworm-slim"
           "ubuntu-22.04:docker://node:22-bookworm-slim"

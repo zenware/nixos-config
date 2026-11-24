@@ -7,7 +7,7 @@
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
   outputs =
-    inputs@{
+    {
       nixos-config,
       nixpkgs,
       sops-nix,

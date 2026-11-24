@@ -1,6 +1,6 @@
 { nixpkgs, inputs }:
 let
-  cheetah3Overlay = final: prev: {
+  cheetah3Overlay = _final: prev: {
     pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
       (_pythonFinal: pythonPrev: {
         cheetah3 = pythonPrev.cheetah3.overrideAttrs {
@@ -12,10 +12,10 @@ let
     ];
   };
   cmake3Overlay =
-    final: prev:
+    _final: prev:
     nixpkgs.lib.mapAttrs
       (
-        n: pkg:
+        _n: pkg:
         pkg.overrideAttrs (old: {
           cmakeFlags = old.cmakeFlags or [ ] ++ [
             (nixpkgs.lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.10")
@@ -25,7 +25,7 @@ let
       {
         inherit (prev) hpipm;
       };
-  libretroCmake3Overlay = final: prev: {
+  libretroCmake3Overlay = _final: prev: {
     libretro = prev.libretro // {
       thepowdertoy = prev.libretro.thepowdertoy.overrideAttrs (old: {
         cmakeFlags = old.cmakeFlags or [ ] ++ [
@@ -53,11 +53,11 @@ let
     };
   };
 in
-([
+[
   cheetah3Overlay
   cmake3Overlay
   libretroCmake3Overlay
   inputs.flux.overlays.default
   inputs.nix-topology.overlays.default
   inputs.niri.overlays.niri
-])
+]

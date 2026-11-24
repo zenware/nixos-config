@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   # Based on:
   # https://github.com/nix-community/disko/blob/master/example/luks-btrfs-subvolumes.nix
   #

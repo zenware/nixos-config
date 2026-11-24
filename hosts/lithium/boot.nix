@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   boot.initrd.systemd.emergencyAccess = true;
   boot.kernel.sysctl."kernel.sysrq" = 1;
   boot.loader.efi.canTouchEfiVariables = true;

@@ -1,5 +1,4 @@
-{ ... }:
-{
+_: {
   networking.hostName = "neon";
   networking.networkmanager.enable = true;
   services.openssh.enable = true;

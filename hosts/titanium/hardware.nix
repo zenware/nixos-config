@@ -13,7 +13,7 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  hardware.facter.enable = config.hardware.facter.report != {};
+  hardware.facter.enable = config.hardware.facter.report != { };
   hardware.facter.reportPath = ./facter.json;
 
   boot.initrd.systemd.enable = true;
@@ -29,7 +29,7 @@
   ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
-  boot.kernelParams = [ "nvidia_drm.fbdev=1" ];  # For Steam/Gamescope per: https://github.com/ValveSoftware/gamescope/issues/1125
+  boot.kernelParams = [ "nvidia_drm.fbdev=1" ]; # For Steam/Gamescope per: https://github.com/ValveSoftware/gamescope/issues/1125
   # boot.blacklistedKernelModules = [ "nouveau" ];
   boot.extraModulePackages = [ ];
 

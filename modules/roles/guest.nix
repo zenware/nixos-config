@@ -67,7 +67,7 @@
           inherit home;
           createHome = true;
           hashedPassword = "";
-          packages = cfg.packages;
+          inherit (cfg) packages;
         };
 
         security.pam.services.sddm.allowNullPassword = true;
