@@ -15,9 +15,7 @@
 
   hardware.facter.enable = config.hardware.facter.report != { };
   hardware.facter.reportPath = ./facter.json;
-
-  boot.initrd.systemd.enable = true;
-  #boot.initrd.luks.devices.FOO.crypttabExtraOpts = ["fido2-device=auto"];
+  boot.initrd.luks.devices.FOO.crypttabExtraOpts = [ "fido2-device=auto" ];
   # nvidia_drm.fbdev=1
   boot.initrd.availableKernelModules = [
     "xhci_pci"
