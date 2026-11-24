@@ -5,7 +5,7 @@
 }:
 let
   svcDomain = "photos.${config.zw.homelab.domain}";
-  immichMediaDir = "/tank/shares/immich-media";
+  immichMediaDir = "${config.zw.storage.tank.sharesRoot}/immich-media";
   svcPort = config.zw.servicePorts.tcp.immich;
   machineLearningPort = config.zw.servicePorts.tcp.immichMachineLearning;
   # https://docs.immich.app/install/config-file/
@@ -52,8 +52,6 @@ in
     # };
     # TODO: The block below this needs uncommented.
 
-    # TODO: Set file permissions and ensure a path exists to store photos on `tank`
-
     users.users.immich = {
       isSystemUser = true;
     };
@@ -65,11 +63,14 @@ in
       "media"
       "users"
     ];
-    # TODO: There may be a slightly more nixy way of doing this tmpfiles rule.
-    # https://github.com/nixos-bsd/nixbsd/blob/e393e147e3c30f6424c2a32c5362241c004b5156/modules/services/web-apps/immich.nix#L293C14-L293C27
-    # systemd.tmpfiles.rules = [
-    #   "d ${immichMediaDir} 0770 immich immich -"
-    # ];
+    systemd.tmpfiles.rules = [
+      "d ${immichMediaDir} 0770 immich immich -"
+    ];
+
+    systemd.services.immich-server = {
+      requires = [ "tank-ready.service" ];
+      after = [ "tank-ready.service" ];
+    };
 
     # TODO: Setup mTLS for external / non-tailscale VPN immich access.
     # https://github.com/alangrainger/immich-public-proxy/blob/main/docs/securing-immich-with-mtls.md
@@ -81,7 +82,6 @@ in
       port = svcPort;
       #secretsFile = config.sops.secrets.immich_env.path;
 
-      # TODO: Build this directory with permissions for the immich user.
       mediaLocation = lib.toString immichMediaDir;
       environment = {
         IMMICH_MACHINE_LEARNING_URL = lib.mkForce "http://localhost:${toString machineLearningPort}";

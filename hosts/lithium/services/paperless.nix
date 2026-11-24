@@ -3,8 +3,8 @@ let
   homelabDomain = config.zw.homelab.domain;
   svcDomain = "paperless.${homelabDomain}";
   svcPort = config.zw.servicePorts.tcp.paperless;
-  dataDir = "/tank/services/paperless";
-  mediaDir = "/tank/shares/documents";
+  dataDir = "${config.zw.storage.tank.servicesRoot}/paperless";
+  mediaDir = "${config.zw.storage.tank.sharesRoot}/documents";
   consumptionDir = "${mediaDir}/consume";
   paperlessUnits = [
     "paperless-scheduler"
@@ -23,7 +23,6 @@ in
     '';
 
   systemd.tmpfiles.rules = [
-    "d /tank/services 0755 root root -"
     "d ${dataDir} 0750 paperless paperless -"
     "d ${mediaDir} 0750 paperless paperless -"
     "d ${consumptionDir} 0770 paperless paperless -"
@@ -31,6 +30,8 @@ in
 
   users.users.paperless.extraGroups = [ "users" ];
   systemd.services = lib.genAttrs paperlessUnits (_: {
+    requires = [ "tank-ready.service" ];
+    after = [ "tank-ready.service" ];
     serviceConfig.SupplementaryGroups = lib.mkForce [
       "redis-paperless"
       "users"

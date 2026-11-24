@@ -5,6 +5,7 @@
     ./hardware.nix
     ./configuration.nix
     ./service-ports.nix
+    ./storage.nix
     ./services/tailscale.nix
     ./services/file-shares.nix
     ./services/monitoring/grafana.nix

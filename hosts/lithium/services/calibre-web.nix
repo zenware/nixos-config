@@ -9,15 +9,21 @@ let
   svcDomain = "books.${homelabDomain}";
   svcHttpPort = config.services.calibre-web.listen.port;
   web_data_dir = "calibre-web";
-  # TODO: I want the actual media stored in the tank.
-  library_path = "/tank/media/library/books";
+  library_path = "${config.zw.storage.tank.mediaRoot}/library/books";
   #library_path = "/var/lib/calibre-library";
 in
 {
-  # TODO: This isn't the right place for this, but we need to guarantee that a
-  # media group exists.
   users.users.calibre-web.extraGroups = [ "media" ];
-  users.groups.media = { };
+
+  systemd.tmpfiles.rules = [
+    "d ${config.zw.storage.tank.mediaRoot}/library 2775 root media -"
+    "d ${library_path} 2770 root media -"
+  ];
+
+  systemd.services.calibre-web = {
+    requires = [ "tank-ready.service" ];
+    after = [ "tank-ready.service" ];
+  };
 
   services.caddy.virtualHosts."*.${homelabDomain}".extraConfig =
     lib.mkIf config.zw.homelab.reverse-proxy.enable ''
@@ -48,7 +54,6 @@ in
     group = "calibre-web";
 
     # Either absolute path or directory name under "/var/lib"
-    # /tank/media/library/books
     dataDir = web_data_dir;
 
     options = {
