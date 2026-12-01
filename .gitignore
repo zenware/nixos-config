@@ -1,4 +1,6 @@
 result
 result-*
+.direnv/
 localnotes.md
+vulnix_report.txt
 *.qcow2
