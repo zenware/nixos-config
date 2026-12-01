@@ -79,7 +79,10 @@ in
     # onedrive.enable = true;
     # thunderbird.enable = true;
     # vdirsyncer.enable = true;
-    nushell.enable = true;
+    nushell = {
+      enable = true;
+      loadSessionVariables = true;
+    };
     zoxide.enable = true;
     fd.enable = true;
 

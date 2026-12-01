@@ -1,6 +1,10 @@
 { config, pkgs, ... }:
 {
   programs.nyxt.enable = pkgs.stdenv.hostPlatform.isLinux;
+  # TODO: Replace firefox with librewolf
+  # NOTE: There's some reasonable amount of things to change about it when this happens..
+  # Consider librewolf vs librewolf-bin
+  # https://wiki.nixos.org/wiki/Package_naming_conventions
   programs.firefox = {
     configPath = "${config.xdg.configHome}/mozilla/firefox";
     enable = true;
