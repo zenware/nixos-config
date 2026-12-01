@@ -15,7 +15,6 @@
 
   hardware.facter.enable = config.hardware.facter.report != { };
   hardware.facter.reportPath = ./facter.json;
-  boot.initrd.luks.devices.FOO.crypttabExtraOpts = [ "fido2-device=auto" ];
   # nvidia_drm.fbdev=1
   boot.initrd.availableKernelModules = [
     "xhci_pci"
@@ -36,8 +35,6 @@
     fsType = "btrfs";
     options = [ "subvol=root" ];
   };
-
-  #boot.initrd.luks.devices."crypted".device = "/dev/disk/by-uuid/16b8ccb6-0102-4348-bb1b-d8d68bfb4d23";
 
   fileSystems."/nix" = {
     #device = "/dev/disk/by-uuid/bac9b4de-d201-4008-9e97-3954417aab65";

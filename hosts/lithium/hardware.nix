@@ -24,7 +24,6 @@
     "btrfs"
     "zfs"
   ];
-  boot.initrd.systemd.enable = true;
   boot.initrd.systemd.emergencyAccess = true;
   #boot.initrd.systemd.additionalUpstreamUnits = [ "debug-shell.service" ];
   boot.initrd.availableKernelModules = [
