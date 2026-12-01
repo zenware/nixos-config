@@ -412,7 +412,6 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn "ghostty"; }
     // TODO: Add some quake style terminal, ideally with ghostty
     //Mod+Shift+T hotkey-overlay-title="ghostty quick-term" { spawn "ghostty +toggle-quick-term"; }
-    Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.

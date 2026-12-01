@@ -132,8 +132,6 @@
               wlr-randr # A CLI tool for configuring monitors on Wayland (e.g., Hyprland)
               pavucontrol # Graphical Volume Mixer (PulseAudio/PipeWire)
               # gnome.file-roller -- Just use tar
-              # Emergency launcher when the desktop shell is unavailable.
-              fuzzel
 
               # File manager
               nautilus
@@ -299,7 +297,6 @@
             environment.systemPackages = with pkgs; [
               inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
               xwayland-satellite
-              fuzzel
               fastfetch
             ];
 

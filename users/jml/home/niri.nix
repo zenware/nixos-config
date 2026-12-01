@@ -174,10 +174,6 @@ in
           action.spawn = [ "ghostty" ];
           hotkey-overlay.title = "Open a Terminal: ghostty";
         };
-        "Mod+D" = {
-          action.spawn = [ "fuzzel" ];
-          hotkey-overlay.title = "Run an Application: fuzzel";
-        };
         "Super+Alt+L".action."spawn-sh" = "noctalia msg session lock";
 
         "Mod+Q" = {
