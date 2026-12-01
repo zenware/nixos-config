@@ -13,6 +13,11 @@
 
       # https://wiki.nixos.org/wiki/Category:Gaming
       config = lib.mkIf config.zw.gaming.enable {
+        environment.sessionVariables = {
+          __GL_SHADER_DISK_CACHE_SIZE = "17179869184";
+          __GL_SHADER_DISK_CACHE_SKIP_CLEANUP = "1";
+        };
+
         environment.systemPackages = with pkgs; [
           mangohud
           protonup-qt
