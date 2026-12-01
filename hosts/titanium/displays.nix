@@ -14,6 +14,7 @@ in
       programs.niri.settings.outputs = {
         "Acer Technologies XB271HU #ASNPJuQhCSTd" = {
           inherit mode;
+          variable-refresh-rate = "on-demand";
           position = {
             x = 0;
             y = 0;
@@ -21,6 +22,7 @@ in
         };
         "Acer Technologies XB271HU #ASOG4ItaXund" = {
           inherit mode;
+          variable-refresh-rate = "on-demand";
           position = {
             x = 2560;
             y = 0;

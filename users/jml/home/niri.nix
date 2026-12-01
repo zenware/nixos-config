@@ -123,6 +123,20 @@ in
         clip-to-geometry = true;
       }
       {
+        matches = [
+          { app-id = "^steam_app_2357570$"; }
+          { title = "^Overwatch"; }
+        ];
+        variable-refresh-rate = true;
+        clip-to-geometry = false;
+        geometry-corner-radius = {
+          top-left = 0.0;
+          top-right = 0.0;
+          bottom-right = 0.0;
+          bottom-left = 0.0;
+        };
+      }
+      {
         matches = [ { app-id = "^dev\\.noctalia\\.Noctalia$"; } ];
         open-floating = true;
         default-column-width.fixed = 1080;
