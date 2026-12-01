@@ -19,7 +19,8 @@ It's unlikely to be the best way to set this up, but it is representative of wha
 1. Copy this template into your own private repo.
 2. Replace the `nixos-config` input in [flake.nix](flake.nix) with your public config source (e.g. GitHub URL).
 3. Add your host secrets under the host directory (e.g. [lithium/](lithium/)).
-4. Put private service wiring in [modules/nixos/private-config/default.nix](modules/nixos/private-config/default.nix).
+4. Replace every `CHANGEME` value, encrypt the files with SOPS, and configure the host decryption key.
+5. Put private service wiring in [modules/nixos/private-config/default.nix](modules/nixos/private-config/default.nix).
 
 ```bash
 mkdir nixos-secrets & cd nixos-secrets

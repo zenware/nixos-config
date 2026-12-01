@@ -6,6 +6,11 @@
     };
 
     sops.secrets = {
+      "grafana/secret_key" = {
+        owner = "grafana";
+        group = "grafana";
+        mode = "0400";
+      };
       "kanidm/admin-password" = {
         group = "kanidm";
         mode = "440";
@@ -15,6 +20,10 @@
         mode = "440";
       };
     };
+    services.grafana.settings.security.secret_key = "$__file{${
+      config.sops.secrets."grafana/secret_key".path
+    }}";
+
     services.kanidm.provision = {
       adminPasswordFile = config.sops.secrets."kanidm/admin-password".path;
       idmAdminPasswordFile = config.sops.secrets."kanidm/idm-admin-password".path;

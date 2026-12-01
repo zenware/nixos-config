@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 {
   # Private overlay module.
   # Put private services and secret wiring here.
@@ -6,7 +6,7 @@
   imports = [
     # Example host private wiring:
     # ../lithium/kanidm-private.nix
-    ./sops-secrets
+    ./sops-secrets.nix
   ];
 
   # NOTE: zw.homelab.domain is declared in nixos-config
@@ -23,7 +23,7 @@
     domain = "casual-mullet.home.arpa";
     reverse-proxy.secretsAreAvailable = true;
     software-forge.enable = true;
-    identity-management = true;
+    identity-management.enable = lib.mkForce true;
   };
 
   # Example sops-nix wiring:

@@ -19,16 +19,7 @@ in
   #sops-secrets.postgres-forgejo = {
   #sopsFile = ../secrets/forgejo.yaml;
   #};
-  options.zw.homelab.software-forge = {
-    enable = lib.mkEnableOption "software forge";
-    cicd.enable = lib.mkEnableOption "cicd";
-    secretsAreAvailable = lib.mkOption {
-      default = false;
-      example = true;
-      type = lib.types.bool;
-      description = "Whether the software-forge / Forgejo+Forgejo Runner can be built using secrets.";
-    };
-  };
+  options.zw.homelab.software-forge.enable = lib.mkEnableOption "software forge";
   config = lib.mkIf config.zw.homelab.software-forge.enable {
     services.caddy.virtualHosts."*.${homelabDomain}".extraConfig =
       lib.mkIf config.zw.homelab.reverse-proxy.enable ''
@@ -137,23 +128,6 @@ in
             ln -sf ${theme} ${assetsDir}/css
           '';
     };
-
-    #sops.secrets.forgejo-runner-token = {};
-    #services.gitea-actions-runner = {
-    #package = pkgs.forgejo-runner;
-    #instances.default = {
-    #enable = true;
-    #name = "monolith";
-    #url = "https://${serviceDomain}";
-    #tokenFile = config.sops.secrets.forgejo-runner-token.path;
-    # NOTE: I don't want huge images if it can be avoided.
-    # https://nektosact.com/usage/runners.html
-    #labels = [
-    #"ubuntu-latest:docker://node:16-bullseye-slim"
-    #"ubuntu-22.04:docker://node:16-bullseye-slim"
-    #];
-    #};
-    #};
 
     # TODO: Consider automatically creating admin account and password...
     # https://wiki.nixos.org/wiki/Forgejo#Ensure_users

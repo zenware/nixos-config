@@ -14,7 +14,7 @@
       ...
     }:
     let
-      pkgs = nixpkgs;
+      pkgs = nixpkgs.legacyPackages.x86_64-linux;
       mkSystem = nixos-config.lib.mkSystem;
     in
     {
