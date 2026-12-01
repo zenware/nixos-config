@@ -6,6 +6,7 @@
   powerManagement.enable = false;
   networking.hostName = "titanium";
   networking.networkmanager.enable = true;
+  networking.useDHCP = false;
   environment.systemPackages = with pkgs; [
     sbctl # Secure-Boot
     helix
@@ -35,8 +36,20 @@
   # Hardware Specific programs...
   #programs.ryzen-monitor-ng.enable = true;
   #programs.rog-control-center.enable = true;
-  services.openssh.enable = true;
+  services.openssh = {
+    enable = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
   services.tailscale.enable = true;
+  services.btrfs.autoScrub = {
+    enable = true;
+    interval = "monthly";
+  };
+  services.fwupd.enable = true;
   networking.firewall.trustedInterfaces = [ "tailscale0" ];
   system.stateVersion = "25.11";
 }

@@ -294,6 +294,21 @@
               package = pkgs.niri;
             };
 
+            # KDE's polkit agent crashes here when its Kvantum QML module is
+            # absent. Keep the Niri session on a self-contained Qt agent.
+            systemd.user.services.niri-flake-polkit.enable = false;
+            systemd.user.services.lxqt-polkit = {
+              description = "LXQt PolicyKit Authentication Agent";
+              after = [ "graphical-session.target" ];
+              partOf = [ "graphical-session.target" ];
+              wantedBy = [ "niri.service" ];
+              serviceConfig = {
+                ExecStart = lib.getExe pkgs.lxqt.lxqt-policykit;
+                Restart = "on-failure";
+                RestartSec = 1;
+              };
+            };
+
             environment.systemPackages = with pkgs; [
               inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
               xwayland-satellite
