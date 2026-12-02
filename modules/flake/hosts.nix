@@ -76,14 +76,14 @@ in
             mdadm
             lvm2
             gptfdisk
-            pardted
+            parted
 
             # Disk health / recovery
             smartmontools
             nvme-cli
             hdparm
             testdisk # testdisk + photorec - partition/file recovery
-            gddrescue # ddrescue - imaging a failing disk sector-by-sector
+            ddrescue # imaging a failing disk sector-by-sector
 
             # Hardware / bus inspection
             pciutils # lspci

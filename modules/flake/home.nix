@@ -8,7 +8,7 @@
   flake.modules.homeManager.jml = {
     imports = [
       ../../users/jml/home
-      inputs.nvf.homeManagerModules.default
+      inputs.nvf.homeModules.default
     ];
   };
   flake.modules.homeManager.jml-desktop = ../../users/jml/home/desktop.nix;
