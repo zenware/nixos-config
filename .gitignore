@@ -3,4 +3,5 @@ result-*
 .direnv/
 localnotes.md
 vulnix_report.txt
+TODO_POTENTIAL.md
 *.qcow2

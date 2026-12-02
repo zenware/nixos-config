@@ -2,7 +2,9 @@
   nixpkgs,
   inputs,
   sharedModules ? [ ],
+  sharedDarwinModules ? [ ],
   sharedHomeModules ? { },
+  hostInventory ? { },
   ...
 }:
 let
@@ -15,7 +17,7 @@ let
       overlays = allOverlays;
     };
 in
-{
+rec {
   inherit mkPkgs;
 
   mkSystem =
@@ -27,12 +29,7 @@ in
       extraSpecialArgs ? { },
     }:
     let
-      pkgs_with_overlays = mkPkgs system;
-      hostModule = import ../hosts/${hostname} {
-        inherit inputs;
-        pkgs = pkgs_with_overlays;
-      };
-      userModules = map (name: import ../users/${name}) users;
+      hostModule = ../hosts/${hostname};
     in
     nixpkgs.lib.nixosSystem {
       inherit system;
@@ -42,7 +39,7 @@ in
         hostModule
       ]
       ++ sharedModules
-      ++ userModules
+      ++ map (name: ../users/${name}) users
       ++ extraModules
       ++ (if inputs ? nix-topology then [ inputs.nix-topology.nixosModules.default ] else [ ]);
       specialArgs = {
@@ -51,4 +48,58 @@ in
       }
       // extraSpecialArgs;
     };
+
+  mkDarwinSystem =
+    {
+      hostname,
+      system ? "aarch64-darwin",
+      users ? [ ],
+      extraModules ? [ ],
+      extraSpecialArgs ? { },
+    }:
+    inputs.nix-darwin.lib.darwinSystem {
+      inherit system;
+      modules = [
+        { nixpkgs.overlays = allOverlays; }
+        inputs.home-manager.darwinModules.home-manager
+        ../hosts/${hostname}/configuration.nix
+      ]
+      ++ sharedDarwinModules
+      ++ map (name: ../users/${name}) users
+      ++ extraModules;
+      specialArgs = {
+        inherit inputs hostname;
+        homeManagerModules = sharedHomeModules;
+      }
+      // extraSpecialArgs;
+    };
+
+  mkHost =
+    {
+      hostname,
+      extraModules ? [ ],
+      extraSpecialArgs ? { },
+      ...
+    }@overrides:
+    let
+      inventory = hostInventory.${hostname};
+      inventoryOverrides = removeAttrs overrides [
+        "hostname"
+        "extraModules"
+        "extraSpecialArgs"
+      ];
+      machine =
+        inventory
+        // inventoryOverrides
+        // {
+          inherit extraSpecialArgs;
+          extraModules = (inventory.extraModules or [ ]) ++ extraModules;
+        };
+    in
+    if machine.class == "nixos" then
+      mkSystem ({ inherit hostname; } // removeAttrs machine [ "class" ])
+    else if machine.class == "darwin" then
+      mkDarwinSystem ({ inherit hostname; } // removeAttrs machine [ "class" ])
+    else
+      throw "Unsupported host class '${machine.class}' for ${hostname}";
 }

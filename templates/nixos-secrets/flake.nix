@@ -15,18 +15,14 @@
     }:
     let
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
-      mkSystem = nixos-config.lib.mkSystem;
+      inherit (nixos-config.lib) mkHost;
     in
     {
       # TODO: Some massaging necessary on which hosts have secrets, and how their
       # private module structure works.
       nixosConfigurations = {
-        lithium = mkSystem {
+        lithium = mkHost {
           hostname = "lithium";
-          users = [
-            "breakglass"
-            "jml"
-          ];
           extraModules = [
             sops-nix.nixosModules.sops
             # NOTE: zw.homelab.domain is declared in nixos-config
