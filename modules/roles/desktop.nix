@@ -282,6 +282,13 @@
 
           # Session: niri
           (lib.mkIf (sessionEnabled "niri") {
+            nix.settings = {
+              extra-substituters = [ "https://noctalia.cachix.org" ];
+              extra-trusted-public-keys = [
+                "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+              ];
+            };
+
             # Opinionated Niri Setup - https://yalter.github.io/niri/Important-Software.html
             # Consider: https://github.com/sodiboo/niri-flake
 

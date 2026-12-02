@@ -51,5 +51,11 @@
   };
   services.fwupd.enable = true;
   networking.firewall.trustedInterfaces = [ "tailscale0" ];
+  nix.settings = {
+    extra-substituters = [ "https://microvm.cachix.org" ];
+    extra-trusted-public-keys = [
+      "microvm.cachix.org-1:oXnBc6hRE3eX5rSYdRyMYXnfzcCxC7yKPTbZXALsqys="
+    ];
+  };
   system.stateVersion = "25.11";
 }

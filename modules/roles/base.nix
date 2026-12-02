@@ -47,16 +47,13 @@
           # below), which hangs non-interactive invocations.
           accept-flake-config = true;
 
-          substituters = [
-            "https://cache.nixos.org"
-            "https://cache.nixos-cuda.org"
+          extra-substituters = [
             "https://nix-community.cachix.org"
-            "https://noctalia.cachix.org"
+            "https://nvf.cachix.org"
           ];
-          trusted-public-keys = [
-            "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+          extra-trusted-public-keys = [
             "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-            "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+            "nvf.cachix.org-1:GMQWiUhZ6ux9D5CvFFMwnc2nFrUHTeGaXRlVBXo+naI="
           ];
         };
 
