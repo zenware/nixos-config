@@ -40,6 +40,8 @@
       "krita"
       "affinity"
       "golangci-lint"
+      "gh"
+      "discord"
     ];
     onActivation = {
       autoUpdate = true;
